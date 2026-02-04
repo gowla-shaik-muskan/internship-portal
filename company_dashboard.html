@@ -1,0 +1,74 @@
+<h3>Post Internship</h3>
+<form>
+    <label>Internship Title:</label><br>
+    <input type="text" id="title"><br><br>
+
+    <label>Description:</label><br>
+    <textarea id="desc"></textarea><br><br>
+
+    <label>Duration:</label><br>
+    <input type="text" id="duration"><br><br>
+
+    <button type="button" onclick="postInternship()">Post Internship</button>
+</form>
+
+<h3>Your Posted Internships</h3>
+<ul id="internshipList"></ul>
+
+<script>
+let internships = JSON.parse(localStorage.getItem("internships")) || [];
+
+// Display internships in dashboard
+function displayInternships() {
+    const list = document.getElementById("internshipList");
+    list.innerHTML = "";
+    if(internships.length === 0) {
+        list.innerHTML = "<li>No internships posted yet.</li>";
+        return;
+    }
+
+    internships.forEach((internship, index) => {
+        list.innerHTML += `
+        <li>
+            <b>${internship.title}</b> - ${internship.duration}<br>
+            ${internship.desc}<br>
+            <button onclick="deleteInternship(${index})">Delete</button>
+        </li><br>`;
+    });
+}
+
+// Add new internship
+function postInternship() {
+    const title = document.getElementById("title").value.trim();
+    const desc = document.getElementById("desc").value.trim();
+    const duration = document.getElementById("duration").value.trim();
+
+    if(!title || !desc || !duration) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    internships.push({title, desc, duration});
+    localStorage.setItem("internships", JSON.stringify(internships));
+    alert(`Internship "${title}" Posted Successfully!`);
+
+    // Clear form
+    document.getElementById("title").value = "";
+    document.getElementById("desc").value = "";
+    document.getElementById("duration").value = "";
+
+    displayInternships();
+}
+
+// Delete internship
+function deleteInternship(index) {
+    if(confirm("Are you sure you want to delete this internship?")) {
+        internships.splice(index, 1); // remove from array
+        localStorage.setItem("internships", JSON.stringify(internships)); // update storage
+        displayInternships(); // refresh list
+    }
+}
+
+// Initial display
+displayInternships();
+</script>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Internship Portal - Login</title>
+    <link rel="stylesheet"href="style\.css">
+
+</head>
+<body>
+    <h2>Student Internship Portal</h2>
+
+    <form>
+        <label>Username:</label><br>
+        <input type="text"><br><br>
+
+        <label>Password:</label><br>
+        <input type="password"><br><br>
+
+        <label>Login As:</label><br>
+        <select id="role">
+            <option value="student">Student</option>
+            <option value="company">Company</option>
+        </select><br><br>
+
+        <button type="button" onclick="loginUser()">Login</button>
+    </form>
+
+    <p id="companyLink" style="display:none;">
+        New Company? <a href="company_registration.html">Register Here</a>
+    </p>
+
+    <script>
+        function loginUser() {
+            var role = document.getElementById("role").value;
+            if(role === "student") {
+                window.location.href = "student_dashboard.html";
+            } else if(role === "company") {
+                window.location.href = "company_dashboard.html";
+            }
+        }
+
+        document.getElementById("role").addEventListener("change", function() {
+            if(this.value === "company") {
+                document.getElementById("companyLink").style.display = "block";
+            } else {
+                document.getElementById("companyLink").style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

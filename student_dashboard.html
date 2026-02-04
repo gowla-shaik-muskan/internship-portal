@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard - Internship Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Student Dashboard</h2>
+    <a href="login.html">Logout</a><br><br>
+
+    <h3>Available Internships</h3>
+    <div id="internshipList"></div>
+
+    <script>
+        // Preload a sample internship if localStorage is empty (for demo)
+        if(!localStorage.getItem("internships")) {
+            localStorage.setItem("internships", JSON.stringify([
+                {title:"Sample Internship", desc:"Demo internship for demonstration.", duration:"1 Month"}
+            ]));
+        }
+
+        // Display internships dynamically
+        function displayInternships() {
+            let internships = JSON.parse(localStorage.getItem("internships")) || [];
+            const list = document.getElementById("internshipList");
+            list.innerHTML = ""; // clear previous content
+
+            if(internships.length === 0) {
+                list.innerHTML = "<p>No internships available. Please check back later.</p>";
+                return;
+            }
+
+            internships.forEach((internship, index) => {
+                list.innerHTML += `
+                <p>
+                    <b>${internship.title}</b><br>
+                    Description: ${internship.desc}<br>
+                    Duration: ${internship.duration}<br>
+                    <button onclick="applyInternship(${index})">Apply</button>
+                </p>`;
+            });
+        }
+
+        // Apply button function
+        function applyInternship(index) {
+            let internships = JSON.parse(localStorage.getItem("internships")) || [];
+            alert(`Applied Successfully for "${internships[index].title}"`);
+        }
+
+        // Call function on page load
+        displayInternships();
+    </script>
+</body>
+</html>

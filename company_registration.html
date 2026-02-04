@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Company Registration - Student Internship Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Company Registration</h2>
+
+    <form id="registrationForm">
+        <label>Company Name:</label><br>
+        <input type="text" id="companyName" placeholder="Enter company name" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" id="companyEmail" placeholder="Enter company email" required><br><br>
+
+        <label>Contact Person:</label><br>
+        <input type="text" id="contactPerson" placeholder="Enter contact person" required><br><br>
+
+        <label>Phone Number:</label><br>
+        <input type="tel" id="phoneNumber" placeholder="Enter phone number"><br><br>
+
+        <label>Domain / Industry:</label><br>
+        <input type="text" id="domain" placeholder="e.g., IT, Marketing"><br><br>
+
+        <input type="checkbox" id="agree" required> I agree to provide genuine internship opportunities<br><br>
+
+        <button type="button" onclick="registerCompany()">Register</button>
+    </form>
+
+    <script>
+        // Array to store companies temporarily
+        let companies = [];
+
+        function registerCompany() {
+            const name = document.getElementById("companyName").value;
+            const email = document.getElementById("companyEmail").value;
+            const contact = document.getElementById("contactPerson").value;
+            const phone = document.getElementById("phoneNumber").value;
+            const domain = document.getElementById("domain").value;
+            const agree = document.getElementById("agree").checked;
+
+            if(!agree) {
+                alert("Please agree to provide genuine internships.");
+                return;
+            }
+
+            // Save company in the array
+            companies.push({name, email, contact, phone, domain});
+
+            alert(`Company "${name}" Registered Successfully!`);
+
+            // Store in localStorage so dashboard can read it
+            localStorage.setItem("companies", JSON.stringify(companies));
+
+            // Redirect to company dashboard
+            window.location.href = "company_dashboard.html";
+        }
+    </script>
+</body>
+</html>
